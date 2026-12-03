@@ -1,35 +1,30 @@
 import os
-from google import genai
 
 os.makedirs("output", exist_ok=True)
 
-client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"]
-)
+title = "తెలివైన కుందేలు"
 
-prompt = """
-Write an original Telugu moral story for children.
+story = """
+ఒక అడవిలో ఒక సింహం ఉండేది.
+అది అన్ని జంతువులను భయపెట్టేది.
 
-Topic: A clever rabbit and a lion.
+ఒక రోజు ఒక చిన్న కుందేలు
+సింహానికి మంచి బుద్ధి చెప్పాలని అనుకుంది.
 
-Requirements:
-- Simple Telugu.
-- 45 seconds narration.
-- Interesting beginning.
-- Five scene descriptions.
-- A meaningful moral.
+కుందేలు సింహాన్ని ఒక బావి దగ్గరకు తీసుకెళ్లింది.
 
-Return the story narration only.
+సింహం నీటిలో తన ప్రతిబింబాన్ని చూసి
+మరొక సింహం ఉందని అనుకుంది.
+
+తన ప్రతిబింబాన్ని చూసి భయపడి
+అక్కడి నుంచి వెళ్లిపోయింది.
+
+అప్పటి నుంచి జంతువులన్నీ
+సంతోషంగా జీవించాయి.
 """
 
-response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=prompt
-)
+with open("output/narration.txt", "w",
+          encoding="utf-8") as file:
+    file.write(story)
 
-story = response.text
-
-with open("output/narration.txt", "w", encoding="utf-8") as f:
-    f.write(story)
-
-print("Telugu story saved successfully!")
+print("Candy AI story created!")
