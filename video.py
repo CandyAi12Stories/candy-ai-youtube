@@ -34,16 +34,20 @@ for i, sentence in enumerate(story):
 
 with open("output/list.txt", "w") as f:
     for i in range(len(story)):
-        f.write(f"file 'output/scene_{i:02d}.png'\n")
+        f.write(f"file 'scene_{i:02d}.png'\n")
         f.write("duration 5\n")
-    f.write(f"file 'output/scene_{len(story)-1:02d}.png'\n")
+
+    f.write(f"file 'scene_{len(story)-1:02d}.png'\n")
 
 subprocess.run([
-    "ffmpeg", "-y", "-f", "concat", "-safe", "0",
-    "-i", "output/list.txt",
+    "ffmpeg", "-y",
+    "-f", "concat",
+    "-safe", "0",
+    "-i", "list.txt",
     "-vf", "scale=1080:1920,format=yuv420p",
-    "-r", "30", "-c:v", "libx264",
-    "output/candy_ai_short.mp4"
-], check=True)
+    "-r", "30",
+    "-c:v", "libx264",
+    "candy_ai_short.mp4"
+], check=True, cwd="output")
 
-print("Candy AI video created!")
+print("Candy AI video created successfully!")
