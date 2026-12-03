@@ -1,25 +1,25 @@
 import os
-import json
 from google import genai
+
+os.makedirs("output", exist_ok=True)
 
 client = genai.Client(
     api_key=os.environ["GEMINI_API_KEY"]
 )
 
 prompt = """
-Create an original Telugu moral story for children.
+Write an original Telugu moral story for children.
 
-Topic: Select an interesting animal story.
+Topic: A clever rabbit and a lion.
 
 Requirements:
-- Simple Telugu language.
+- Simple Telugu.
 - 45 seconds narration.
-- Divide into 5 scenes.
-- Give each scene a visual description.
-- Include a meaningful moral.
+- Interesting beginning.
+- Five scene descriptions.
+- A meaningful moral.
 
-Return JSON with:
-title, scenes, narration, moral.
+Return the story narration only.
 """
 
 response = client.models.generate_content(
@@ -27,4 +27,9 @@ response = client.models.generate_content(
     contents=prompt
 )
 
-print(response.text)
+story = response.text
+
+with open("output/narration.txt", "w", encoding="utf-8") as f:
+    f.write(story)
+
+print("Telugu story saved successfully!")
