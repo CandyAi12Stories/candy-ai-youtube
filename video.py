@@ -17,7 +17,7 @@ story = [
     "జంతువులన్నీ సంతోషంగా జీవించాయి!"
 ]
 
-font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+font_path = "/usr/share/fonts/truetype/noto/NotoSansTelugu-Regular.ttf"
 
 for i, sentence in enumerate(story):
     img = Image.new("RGB", (W, H), background)
@@ -34,8 +34,9 @@ for i, sentence in enumerate(story):
 
 with open("output/list.txt", "w") as f:
     for i in range(len(story)):
-        f.write(f"file 'scene_{i:02d}.png'\n")
+        f.write(f"file 'output/scene_{i:02d}.png'\n")
         f.write("duration 5\n")
+    f.write(f"file 'output/scene_{len(story)-1:02d}.png'\n")
 
 subprocess.run([
     "ffmpeg", "-y", "-f", "concat", "-safe", "0",
